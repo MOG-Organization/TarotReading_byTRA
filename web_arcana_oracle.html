@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCANA ORACLE | 大アルカナ タロット占い</title>
+  <style>
+    /* =========================================================================
+       デザインシステム・カラー変数（外部CDN非依存・完全自己完結）
+       ========================================================================= */
+    :root {
+      --bg-deep: #070a14;
+      --bg-navy: #0b1021;
+      --bg-card: #131b36;
+      --bg-panel: rgba(15, 22, 44, 0.82);
+      --bg-panel-inner: rgba(8, 12, 26, 0.78);
+      --gold-light: #f3e5ab;
+      --gold-main: #d4af37;
+      --gold-dim: rgba(212, 175, 55, 0.32);
+      --gold-strong: rgba(212, 175, 55, 0.62);
+      --text-main: #edeae0;
+      --text-sub: #a3adc2;
+      --text-muted: #6f7a94;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-text: #fda4af;
+      --rose-border: rgba(251, 113, 133, 0.4);
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-text: #6ee7b7;
+      --emerald-border: rgba(52, 211, 153, 0.4);
+      --sky-bg: rgba(14, 165, 233, 0.14);
+      --sky-text: #7dd3fc;
+      --sky-border: rgba(56, 189, 248, 0.38);
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-text: #fcd34d;
+      --amber-border: rgba(251, 191, 36, 0.38);
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "MS PMincho", Georgia, serif;
+      --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(1px 1px at 12% 16%, rgba(243, 229, 171, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, rgba(212, 175, 55, 0.4), transparent),
+        radial-gradient(1px 1px at 46% 24%, rgba(243, 229, 171, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 68% 14%, rgba(212, 175, 55, 0.45), transparent),
+        radial-gradient(1px 1px at 82% 48%, rgba(243, 229, 171, 0.5), transparent),
+        radial-gradient(1px 1px at 90% 82%, rgba(212, 175, 55, 0.35), transparent),
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 84% 86%, rgba(64, 84, 148, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, #070a14 0%, #0d1429 50%, #080c18 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       ヘッダー・レイアウト
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 10, 20, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: rgba(19, 27, 54, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 55%, #f0d79c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-sub);
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .header-tag {
+      display: none;
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: rgba(243, 229, 171, 0.75);
+      text-transform: uppercase;
+    }
+
+    .main-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* =========================================================================
+       パネル・セクション見出し
+       ========================================================================= */
+    .panel {
+      border-radius: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-dim);
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.09), inset 0 0 22px rgba(212, 175, 55, 0.03);
+      padding: 22px 18px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .step-label {
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      color: var(--gold-main);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f4f2ec;
+      margin-top: 2px;
+    }
+
+    .section-desc {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .control-group {
+      margin-bottom: 24px;
+    }
+
+    .control-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .control-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(243, 229, 171, 0.92);
+      letter-spacing: 0.08em;
+    }
+
+    .control-hint {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+    }
+
+    /* =========================================================================
+       スプレッド選択ボタン
+       ========================================================================= */
+    .spread-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .spread-btn {
+      width: 100%;
+      text-align: left;
+      border-radius: 14px;
+      padding: 15px 16px;
+      background: var(--bg-panel-inner);
+      border: 1px solid var(--gold-dim);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .spread-btn:hover {
+      background: rgba(24, 34, 66, 0.85);
+      border-color: rgba(212, 175, 55, 0.48);
+    }
+
+    .spread-btn.is-active {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-strong);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.14);
+    }
+
+    .spread-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .spread-btn-title {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .spread-btn.is-active .spread-btn-title {
+      color: var(--gold-light);
+    }
+
+    .spread-btn-badge {
+      font-size: 0.68rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(7, 10, 20, 0.75);
+      color: var(--text-sub);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .spread-btn.is-active .spread-btn-badge {
+      color: var(--gold-light);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .spread-btn-desc {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    /* =========================================================================
+       テーマ選択（ピル型トグル）
+       ========================================================================= */
+    .theme-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-fixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--gold-light);
+      user-select: none;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.14);
+    }
+
+    .theme-fixed-tag {
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(7, 10, 20, 0.65);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .theme-pill {
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+    }
+
+    .theme-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .theme-pill-body {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--bg-panel-inner);
+      border: 1px solid var(--gold-dim);
+      color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill:hover .theme-pill-body {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .theme-check-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid #64748b;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill input:checked + .theme-pill-body {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(184, 145, 63, 0.14));
+      border-color: rgba(212, 175, 55, 0.78);
+      color: var(--gold-light);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.18);
+    }
+
+    .theme-pill input:checked + .theme-pill-body .theme-check-dot {
+      background-color: var(--gold-light);
+      border-color: #fff6d6;
+    }
+
+    /* =========================================================================
+       ボタン（占う・すべてめくる）
+       ========================================================================= */
+    .draw-btn-wrap {
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #0b1021;
+      background: linear-gradient(90deg, #e8d28e 0%, #d4af37 50%, #e8d28e 100%);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.55);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      background: rgba(19, 27, 54, 0.9);
+      border: 1px solid var(--gold-dim);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .secondary-btn:hover:not(:disabled) {
+      background: rgba(30, 42, 80, 0.95);
+      border-color: var(--gold-strong);
+    }
+
+    .secondary-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       シャッフル演出（正方形カード）
+       ========================================================================= */
+    .shuffle-stage {
+      padding: 48px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .shuffle-deck {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shuffle-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      border: 1px solid var(--gold-strong);
+      background: var(--bg-card);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shuffle-card-inner {
+      width: 82%;
+      height: 82%;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--gold-light);
+    }
+
+    .shuffle-text {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      animation: pulseText 1.2s ease-in-out infinite;
+    }
+
+    @keyframes shuffleLeft {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      35% { transform: translateX(-44px) rotate(-9deg); }
+      65% { transform: translateX(16px) rotate(4deg); }
+    }
+    @keyframes shuffleRight {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      35% { transform: translateX(44px) rotate(9deg); }
+      65% { transform: translateX(-16px) rotate(-4deg); }
+    }
+    @keyframes shufflePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .anim-left { animation: shuffleLeft 0.65s ease-in-out infinite; }
+    .anim-right { animation: shuffleRight 0.65s ease-in-out infinite; }
+    .anim-pulse { animation: shufflePulse 0.65s ease-in-out infinite; }
+
+    /* =========================================================================
+       カード展開エリア（正方形1:1・スマホでもスリーカードは横3枚並び）
+       ========================================================================= */
+    .cards-stage-one {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 12px 0;
+    }
+
+    .cards-stage-three {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+
+    .card-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .cards-stage-one .card-slot {
+      max-width: 260px;
+    }
+
+    .position-pill {
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(11, 16, 33, 0.9);
+      border: 1px solid var(--gold-dim);
+      white-space: nowrap;
+    }
+
+    /* 3Dフリップカード（正方形） */
+    .card-scene {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      perspective: 1100px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card-scene:not(.is-flipped-scene):hover .card-inner {
+      transform: translateY(-5px) rotateY(5deg);
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--gold-strong);
+      background: var(--bg-navy);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-face-back {
+      transform: rotateY(0deg);
+    }
+
+    .card-face-front {
+      transform: rotateY(180deg);
+    }
+
+    .card-rotator {
+      width: 100%;
+      height: 100%;
+    }
+
+    .card-rotator.is-reversed {
+      transform: rotate(180deg);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-caption {
+      text-align: center;
+      width: 100%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .card-caption.is-visible {
+      opacity: 1;
+    }
+
+    .card-caption-name {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      color: #f4f2ec;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cards-stage-one .card-caption-name {
+      font-size: 0.98rem;
+    }
+
+    .orientation-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.62rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .orientation-badge.upright {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .orientation-badge.reversed {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    /* =========================================================================
+       フォールバックカードデザイン（画像未配置時に自動表示）
+       ========================================================================= */
+    .fallback-back {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #162040 0%, #0d1429 55%, #070a14 100%);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .fallback-back-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fallback-front {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #151e3d 0%, #0d1429 55%, #080c1a 100%);
+      padding: 6px;
+      display: flex;
+      user-select: none;
+    }
+
+    .fallback-front-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fallback-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: rgba(212, 175, 55, 0.16);
+      pointer-events: none;
+    }
+
+    .fallback-roman {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-light);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .fallback-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .fallback-symbol {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(7, 10, 20, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+
+    .fallback-jp {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: #f4f2ec;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .fallback-en {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 0.48rem;
+      letter-spacing: 0.12em;
+      color: rgba(243, 229, 171, 0.85);
+      text-transform: uppercase;
+      text-align: center;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       鑑定結果・解説エリア
+       ========================================================================= */
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .result-card {
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-dim);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .result-thumb {
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--gold-strong);
+      background: var(--bg-deep);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      margin: 0 auto;
+    }
+
+    .result-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .result-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-pos-badge {
+      font-family: var(--font-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg-deep);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .result-orient-badge {
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .result-orient-badge.upright {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border-color: var(--emerald-border);
+    }
+
+    .result-orient-badge.reversed {
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    .result-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: #f4f2ec;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.3;
+    }
+
+    .result-card-roman {
+      color: var(--gold-light);
+    }
+
+    .result-card-en {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .keyword-chip {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(7, 10, 20, 0.85);
+      color: rgba(243, 229, 171, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .theme-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .theme-block {
+      border-radius: 12px;
+      background: rgba(7, 10, 20, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theme-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      width: fit-content;
+    }
+
+    .theme-badge.general { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); border-color: rgba(212, 175, 55, 0.42); }
+    .theme-badge.work    { background: var(--sky-bg); color: var(--sky-text); border-color: var(--sky-border); }
+    .theme-badge.money   { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .theme-badge.health  { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .theme-badge.love    { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
+
+    .theme-text {
+      font-size: 0.9rem;
+      color: #d6dce8;
+      line-height: 1.75;
+    }
+
+    /* 3枚の総合アドバイス */
+    .summary-card {
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(22, 32, 64, 0.92), rgba(11, 16, 33, 0.94));
+      border: 1px solid var(--gold-strong);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.12);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .summary-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-text {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      line-height: 1.85;
+    }
+
+    .summary-highlight {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .site-footer {
+      margin-top: 48px;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      padding: 28px 16px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: rgba(212, 175, 55, 0.55);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       レスポンシブ調整（タブレット・PC）
+       ========================================================================= */
+    @media (min-width: 640px) {
+      .header-tag { display: inline-flex; align-items: center; gap: 6px; }
+      .main-container { padding: 40px 24px 64px; gap: 42px; }
+      .panel { padding: 30px 32px; }
+      .section-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .section-title { font-size: 1.45rem; }
+      .spread-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .cards-stage-three { gap: 24px; }
+      .cards-stage-one .card-slot { max-width: 280px; }
+      .position-pill { font-size: 0.78rem; padding: 4px 14px; }
+      .card-caption-name { font-size: 0.92rem; }
+      .orientation-badge { font-size: 0.68rem; }
+      .fallback-roman { font-size: 0.95rem; }
+      .fallback-symbol { width: 48px; height: 48px; font-size: 1.35rem; }
+      .fallback-jp { font-size: 0.98rem; }
+      .fallback-en { font-size: 0.62rem; }
+      .result-card { flex-direction: row; padding: 26px; gap: 24px; }
+      .result-thumb { width: 116px; height: 116px; margin: 0; }
+      .result-card-title { font-size: 1.45rem; }
+      .summary-card { padding: 26px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            <path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6L17 4z" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ARCANA ORACLE</h1>
+          <p class="brand-sub">大アルカナ 22枚 タロット占い</p>
+        </div>
+      </div>
+      <span class="header-tag"><span>✦</span> Major Arcana Reading <span>✦</span></span>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-container">
+
+    <!-- 1. 占いの設定 -->
+    <section aria-label="占いの設定" class="panel">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Step 01 — Consultation</span>
+          <h2 class="section-title">占いの設定</h2>
+        </div>
+        <p class="section-desc">スプレッドと知りたいテーマを選び、心を静めてカードを引きましょう</p>
+      </div>
+
+      <!-- スプレッド選択 -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <span class="control-label">スプレッド（展開法）</span>
+        </div>
+        <div class="spread-grid" role="radiogroup" aria-label="スプレッド選択">
+          <button type="button" data-spread="one" class="spread-btn is-active">
+            <div class="spread-btn-top">
+              <span class="spread-btn-title">ワンオラクル</span>
+              <span class="spread-btn-badge">1枚引き</span>
+            </div>
+            <p class="spread-btn-desc">今の核心や直感的なメッセージを1枚で導きます</p>
+          </button>
+
+          <button type="button" data-spread="three" class="spread-btn">
+            <div class="spread-btn-top">
+              <span class="spread-btn-title">スリーカード</span>
+              <span class="spread-btn-badge">3枚引き</span>
+            </div>
+            <p class="spread-btn-desc">「過去・現在・未来」の流れを立体的に読み解きます</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- 占いたい内容（テーマ選択） -->
+      <div class="control-group">
+        <div class="control-label-row">
+          <span class="control-label">占いたい内容（複数選択可）</span>
+          <span class="control-hint">鑑定結果の表示後でもリアルタイムに切り替えられます</span>
+        </div>
+
+        <div class="theme-list">
+          <!-- 基本：全体（常時ON・固定） -->
+          <div class="theme-fixed" title="基本項目として常に表示されます">
+            <span>✦</span>
+            <span>全体（基本）</span>
+            <span class="theme-fixed-tag">固定</span>
+          </div>
+
+          <label class="theme-pill">
+            <input type="checkbox" value="work" class="theme-checkbox" />
+            <span class="theme-pill-body"><span class="theme-check-dot"></span><span>仕事</span></span>
+          </label>
+
+          <label class="theme-pill">
+            <input type="checkbox" value="money" class="theme-checkbox" />
+            <span class="theme-pill-body"><span class="theme-check-dot"></span><span>金運</span></span>
+          </label>
+
+          <label class="theme-pill">
+            <input type="checkbox" value="health" class="theme-checkbox" />
+            <span class="theme-pill-body"><span class="theme-check-dot"></span><span>健康</span></span>
+          </label>
+
+          <label class="theme-pill">
+            <input type="checkbox" value="love" class="theme-checkbox" />
+            <span class="theme-pill-body"><span class="theme-check-dot"></span><span>恋愛</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- シャッフルして占うボタン -->
+      <div class="draw-btn-wrap">
+        <button id="draw-btn" type="button" class="primary-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+          </svg>
+          <span>カードをシャッフルして占う</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. シャッフル＆カード展開エリア -->
+    <section id="stage-section" aria-label="カード展開エリア" class="hidden">
+      <div class="section-header-row">
+        <div>
+          <span class="step-label">Step 02 — The Spread</span>
+          <h2 id="stage-title" class="section-title">カードをクリックしてめくってください</h2>
+        </div>
+        <div id="stage-actions" class="hidden">
+          <button id="flip-all-btn" type="button" class="secondary-btn">すべてめくる</button>
+        </div>
+      </div>
+
+      <!-- シャッフル演出 -->
+      <div id="shuffle-animation" class="shuffle-stage hidden">
+        <div class="shuffle-deck">
+          <div class="shuffle-card anim-left"><div class="shuffle-card-inner">✦</div></div>
+          <div class="shuffle-card anim-right"><div class="shuffle-card-inner">✧</div></div>
+          <div class="shuffle-card anim-pulse"><div class="shuffle-card-inner">☾</div></div>
+        </div>
+        <p class="shuffle-text">カードをシャッフルしています…</p>
+      </div>
+
+      <!-- カード配置コンテナ -->
+      <div id="cards-container" class="hidden"></div>
+    </section>
+
+    <!-- 3. 鑑定結果・解説エリア -->
+    <section id="results-section" aria-label="鑑定結果と解説" class="hidden">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Step 03 — Interpretation</span>
+          <h2 class="section-title">鑑定結果</h2>
+        </div>
+      </div>
+
+      <div id="results-container" class="results-list"></div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    ARCANA ORACLE — MAJOR ARCANA TAROT
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. 画像読み込み設定（必要に応じてここを変更してください）
+     *    - 各カード画像は dir + 2桁ゼロ埋め(00〜21) + ext で読み込みます
+     *    - 裏面画像は dir + backFile で読み込みます
+     * =========================================================================
+     */
+    const IMAGE_CONFIG = {
+      dir: './img/',
+      ext: '.png',
+      backFile: 'back.png'
+    };
+
+    function getCardImagePath(id) {
+      return IMAGE_CONFIG.dir + String(id).padStart(2, '0') + IMAGE_CONFIG.ext;
+    }
+
+    function getBackImagePath() {
+      return IMAGE_CONFIG.dir + IMAGE_CONFIG.backFile;
+    }
+
+    /**
+     * =========================================================================
+     * 2. テーマ定義（表示順・ラベル・インラインSVGアイコン）
+     * =========================================================================
+     */
+    const THEME_META = {
+      general: {
+        label: '全体',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>'
+      },
+      work: {
+        label: '仕事',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>'
+      },
+      money: {
+        label: '金運',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 2-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2"/></svg>'
+      },
+      health: {
+        label: '健康',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4.5-3.2-8-6.5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5c0 4-3.5 7.3-8 10.5z"/></svg>'
+      },
+      love: {
+        label: '恋愛',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. 大アルカナ 22枚 完全マスターデータ
+     *    正位置(upright) / 逆位置(reversed) × 6要素
+     * =========================================================================
+     */
+    const MAJOR_ARCANA = [
+      {
+        id: 0, roman: '0', jp: '愚者', en: 'THE FOOL', symbol: '☀',
+        upright: {
+          keywords: ['自由', '新たな旅立ち', '無限の可能性'],
+          general: '既存の枠にとらわれず、軽やかに新しい一歩を踏み出すときです。先のことを考えすぎず、直感と好奇心を信じて進むことで、思いがけない幸運や新しい世界が開けます。',
+          work: '新しい企画や未経験の分野への挑戦に追い風が吹いています。柔軟な発想が評価されやすく、自由なアイデアを形にする好機です。',
+          money: '枠にとらわれない収入源や新しい使い方にツキがあります。未来への自己投資には良い時期ですが、衝動買いだけは少し意識しておくと安心です。',
+          health: '心身ともに軽やかでエネルギーに満ちています。新しい運動やリフレッシュ法を取り入れると、さらに健やかなリズムが整います。',
+          love: '自然体でいられる爽やかな縁や、心がときめく新しい出会いの予感。駆け引きをせず素直な気持ちを楽しむことで距離が縮まります。'
+        },
+        reversed: {
+          keywords: ['無計画', '軽率', '踏み出せない'],
+          general: '準備不足のまま動いてしまったり、逆に失敗を恐れてチャンスを逃しているサインです。足元を一度確認し、小さな計画を立ててから行動すると安心感が生まれます。',
+          work: '見通しの甘さや確認漏れに注意が必要なとき。勢いだけで進めず、スケジュールや基本手順を見直すことでミスを防げます。',
+          money: '気分に任せた散財や、よく調べないままの出費に気をつけたい時期です。一度立ち止まって予算を整理すると安定します。',
+          health: '生活リズムの乱れや、無理をしてからの急な疲れに注意。睡眠と休息の時間を意識的に確保しましょう。',
+          love: '気持ちが定まらず曖昧な関係になりやすいとき。相手への誠実さや、自分が本当に望む関係性を一度見つめ直してみてください。'
+        }
+      },
+      {
+        id: 1, roman: 'I', jp: '魔術師', en: 'THE MAGICIAN', symbol: '∞',
+        upright: {
+          keywords: ['創造力', '始まり', '実現力'],
+          general: 'あなたの内側にはすでに必要な道具や才能がすべて揃っています。アイデアを形にする絶好のタイミングです。強い意志を持って行動を起こせば、望む現実を創り出せます。',
+          work: 'スキルや提案力が存分に発揮される時期です。新規プロジェクトの立ち上げやプレゼン、交渉ごとでも主導権を握りやすいでしょう。',
+          money: '自分の知識や工夫がそのまま収入や成果に結びつきやすい好調期。副業やスキルアップへの投資も実りやすい流れです。',
+          health: 'バイタリティが高く、自己管理もうまくいくとき。体を動かす習慣や食事の改善を始めると、目に見えて調子が上がります。',
+          love: '魅力的なコミュニケーションで相手の心を惹きつけられます。自分から積極的にアプローチすることで、恋が鮮やかに動き出します。'
+        },
+        reversed: {
+          keywords: ['迷い', '空回り', '自信不足'],
+          general: '自信を失っていたり、エネルギーが分散して結果に結びつきにくい状態です。本当にやりたいことに焦点を絞り、基本に立ち返ることで本来の力が戻ってきます。',
+          work: '器用貧乏になったり、言葉だけで実行が伴わなくなりやすいとき。まずは目の前の1つの課題に集中して仕上げることが信頼回復の鍵です。',
+          money: 'うまい話に惑わされたり、計画倒れの出費に注意が必要です。堅実な収支管理を心がけ、大きな決断は少し先延ばしにしましょう。',
+          health: '気力と体力のバランスがちぐはぐになりやすい時期。無理に頑張りすぎず、頭を休める静かな時間を取り入れてください。',
+          love: '駆け引きが裏目に出たり、本心をうまく伝えられないもどかしさがありそう。飾らない誠実な言葉を大切にすると関係が整います。'
+        }
+      },
+      {
+        id: 2, roman: 'II', jp: '女教皇', en: 'THE HIGH PRIESTESS', symbol: '☾',
+        upright: {
+          keywords: ['直感', '静寂', '深い知性'],
+          general: '表面的な情報よりも、あなたの深い直感や静かな洞察が真実を教えてくれます。焦って結論を出さず、心を落ち着けて観察することで、最も賢明な選択ができるでしょう。',
+          work: '冷静な分析力と専門知識が光るときです。表立って動くよりも、リサーチや企画の練り上げ、裏方での丁寧な仕事が高い評価に繋がります。',
+          money: '堅実で無駄のない管理ができる時期。大きな勝負は避け、貯蓄や将来を見据えた静かな資産形成に意識を向けると吉です。',
+          health: '心と体の繊細な変化に気づきやすいとき。静かな睡眠環境やヨガ・瞑想など、内面を落ち着かせるケアが効果的です。',
+          love: '精神的な繋がりや深い信頼が育まれるとき。派手な展開よりも、落ち着いた会話や静かな思いやりが二人の絆を深めます。'
+        },
+        reversed: {
+          keywords: ['神経質', '直感の鈍り', '本音の抑圧'],
+          general: '頭で考えすぎて本音を見失っていたり、周囲の声に振り回されているかもしれません。一人の時間を持ち、自分の心が本当に感じていることに耳を傾けてみてください。',
+          work: '細部にこだわりすぎて作業が停滞したり、周囲と壁を作ってしまいやすいとき。適度に相談しながら進めると視野が広がります。',
+          money: '不安から極端に節約しすぎたり、逆にストレス発散の買い物に走りやすい傾向。数字を冷静に見える化すると落ち着きます。',
+          health: 'ストレスや考えすぎからくる自律神経の乱れ・寝不足に注意。スマホや情報から少し離れ、脳を休ませる時間を作りましょう。',
+          love: '素直になれず距離を取ってしまったり、相手の気持ちを深読みしすぎて疲れてしまいそう。小さな本音を優しく伝えてみてください。'
+        }
+      },
+      {
+        id: 3, roman: 'III', jp: '女帝', en: 'THE EMPRESS', symbol: '♀',
+        upright: {
+          keywords: ['豊かさ', '愛情', '繁栄'],
+          general: '愛と実りに満ちた豊かな時期です。人間関係やクリエイティブな活動が温かく育まれていきます。自分自身を大切にいたわり、五感が喜ぶ体験を楽しむほど運気が高まります。',
+          work: 'これまでの努力が豊かな成果として実を結びます。クリエイティブな仕事や接客・育成など、人の心を満たす分野で特に輝けるでしょう。',
+          money: '物質的な豊かさに恵まれやすい好調期。収入の増加や嬉しいギフトなど、巡りの良さを感じられます。質の良いものへの投資も吉です。',
+          health: '生命力と回復力が高まっています。美味しい食事や心地よい香り、入浴など、自分を甘やかすケアがさらなる美と健康を引き出します。',
+          love: '愛され運・愛情運ともに最高潮。温かく包み込むような関係が育まれ、パートナーとの絆が深まったり、幸せな進展が期待できます。'
+        },
+        reversed: {
+          keywords: ['過保護', '停滞', '自己犠牲'],
+          general: '誰かに尽くしすぎて自分が疲れていたり、完璧を求めすぎて楽しめなくなっているサインです。まずは自分自身を満たし、肩の力を抜くことが状況好転の鍵になります。',
+          work: 'アイデアが煮詰まったり、周囲の世話を焼きすぎて自分の業務が後回しになりがち。優先順位を整理し、自分のペースを守りましょう。',
+          money: '見栄やストレスからの贅沢な出費が増えやすいとき。本当に心が満たされる使い方かどうか、一度立ち止まって考えてみると安心です。',
+          health: '食べすぎや運動不足、あるいはケアを怠ることによる不調に注意。無理のない範囲で体を整える習慣を取り戻しましょう。',
+          love: '相手への期待が大きくなりすぎたり、尽くしすぎて重くなってしまう傾向。お互いの自立した時間を尊重すると心地よい関係に戻ります。'
+        }
+      },
+      {
+        id: 4, roman: 'IV', jp: '皇帝', en: 'THE EMPEROR', symbol: '♛',
+        upright: {
+          keywords: ['安定', 'リーダーシップ', '責任感'],
+          general: '揺るぎない基盤を築き、主導権を握って物事を前進させるときです。感情に流されず、論理的な判断と誠実な行動を積み重ねることで、大きな信頼と確かな成果を得られます。',
+          work: '統率力と実行力が高く評価される時期。責任あるポジションを任されたり、長期的な計画を力強く推進することで大きな成功を掴めます。',
+          money: '安定した収入基盤を築けるときです。計画的な貯蓄や堅実な運用が功を奏し、将来への安心感がしっかりと育まれていきます。',
+          health: '体力・気力ともに充実し、規律正しい生活を送れるとき。定期的なトレーニングや規則正しいリズムがさらなる強さを作ります。',
+          love: '頼りがいのある誠実な関係が築けます。将来を見据えた真剣な話し合いや、相手を守ろうとする確かな行動が深い信頼を生みます。'
+        },
+        reversed: {
+          keywords: ['頑固', '支配的', 'プレッシャー'],
+          general: '正しさにこだわりすぎて周囲と摩擦が起きたり、責任の重さに押しつぶされそうになっているかもしれません。少し柔軟な視点を持ち、周囲を頼ることも強さの一つです。',
+          work: '自分のやり方を押し通して孤立したり、逆に決断力が鈍って迷走しやすいとき。周囲の意見に耳を傾けることで状況がスムーズになります。',
+          money: '無理な見栄や強気すぎる投資判断に注意。守りを固め、堅実な支出バランスを見直すことが安定への近道です。',
+          health: '肩や首の凝り、緊張からくる疲労が溜まりやすい時期。責任感を少し緩めて、意識的にリラックスする時間を確保してください。',
+          love: '主導権争いや頑固な態度ですれ違いが起きやすいとき。正論よりも「相手の気持ちに寄り添う優しさ」を心がけると和らぎます。'
+        }
+      },
+      {
+        id: 5, roman: 'V', jp: '法王', en: 'THE HIEROPHANT', symbol: '☩',
+        upright: {
+          keywords: ['信頼', '伝統', '良き助言'],
+          general: '誠実さやルール、先人の知恵があなたを守ってくれます。信頼できる師や経験者からのアドバイスに耳を傾けたり、王道のアプローチを選ぶことで、着実な発展が期待できます。',
+          work: '組織のルールや基本を大切にすることで厚い信頼を得られます。上司や専門家からの助言、資格取得などの学びがキャリアを押し上げます。',
+          money: '奇をてらわず、王道の貯蓄や堅実な管理が最も実を結ぶ時期。信頼できる専門家への相談や、学びへの自己投資も良い結果に繋がります。',
+          health: '規則正しい生活習慣や、専門医のアドバイスに従うことで安心感が得られます。基本に忠実なケアをコツコツ続けましょう。',
+          love: '誠実で落ち着いた愛情が育まれるとき。紹介や共通のコミュニティからの良縁、あるいは結婚など将来を見据えた誠実な進展が期待できます。'
+        },
+        reversed: {
+          keywords: ['固定観念', '形式主義', '独自路線'],
+          general: 'これまでの常識や「こうあるべき」という枠組みが、今のあなたには窮屈になっているようです。古いルールを見直し、自分なりの価値観を大切にする時期に来ています。',
+          work: '前例踏襲のやり方に限界を感じやすいとき。周囲との調和を保ちつつも、新しい手法や自分らしい工夫を少しずつ提案してみましょう。',
+          money: '人付き合いのための形式的な出費や、古い契約の見直しが必要なサイン。今の自分に合ったお金の使い方へアップデートする好機です。',
+          health: '「こうしなければ」というストイックすぎる健康法がストレスになっているかも。自分が心地よく続けられる方法へ柔軟に変えてみましょう。',
+          love: '世間体や理想の型にはめようとして息苦しくなっているサイン。二人だけの心地よいルールや自由な関係性を大切にすると楽になります。'
+        }
+      },
+      {
+        id: 6, roman: 'VI', jp: '恋人', en: 'THE LOVERS', symbol: '♡',
+        upright: {
+          keywords: ['調和', '心からの選択', '深い絆'],
+          general: '心が惹かれ合う素晴らしい出会いや、深い信頼関係の象徴です。また、人生の大切な選択において、損得ではなく「心が本当に望む道」を選ぶことで最良の結果がもたらされます。',
+          work: '相性の良いパートナーやチームワークに恵まれます。自分が心から情熱を持てる仕事や案件を選ぶことで、自然と良い結果がついてきます。',
+          money: '人とのご縁や協力関係が金運を引き寄せます。心がときめくことへの投資や、大切な人との楽しい時間にお金を使うと良い循環が生まれます。',
+          health: '心の充実がそのまま体の元気につながる時期です。楽しいと感じる活動や、気の置けない人との語らいが最高のエネルギー源になります。',
+          love: '強い惹かれ合いと深い調和に恵まれる最高のカード。素直な愛情表現が実を結び、心から安心できる幸せな関係へと進展していきます。'
+        },
+        reversed: {
+          keywords: ['迷い', 'すれ違い', '決断の先延ばし'],
+          general: '気持ちと行動がちぐはぐになっていたり、目の前の選択から目を背けているかもしれません。自分の本心と誠実に向き合い、何を一番大切にしたいかを明確にしましょう。',
+          work: '方針の迷いやチーム内でのコミュニケーション不足が起きやすいとき。曖昧なままにせず、丁寧なすり合わせを行うことで解決します。',
+          money: '目先の誘惑に負けた買い物や、優柔不断からチャンスを逃しやすい傾向。本当に必要なものか一晩置いてから判断すると安心です。',
+          health: '心の迷いや人間関係のストレスが体調に影響しやすい時期。自分の本音をノートに書き出すなどして、心のモヤモヤを軽くしましょう。',
+          love: '気持ちがすれ違ったり、他の選択肢に心が揺れやすいとき。相手と向き合う前に、まず自分がどうありたいかを静かに整理してみてください。'
+        }
+      },
+      {
+        id: 7, roman: 'VII', jp: '戦車', en: 'THE CHARIOT', symbol: '⚔',
+        upright: {
+          keywords: ['前進', '勝利', '突破力'],
+          general: '迷いを振り切り、目標に向かって力強く突き進むときです。スピード感と集中力を味方につけることで、困難な壁も鮮やかに乗り越え、望む勝利を手にすることができます。',
+          work: '圧倒的な行動力で成果を勝ち取れる好調期。競争のある場面や短期決戦のプロジェクトで、あなたの推進力が大きく評価されます。',
+          money: '積極的な行動が収入アップやチャンスに直結します。目標金額を決めて一気に取り組むと、想定以上のスピードで結果が出やすいでしょう。',
+          health: 'エネルギッシュで活動的な時期です。ジョギングや筋トレなど、体をしっかり動かすことでさらに気力と体力がみなぎります。',
+          love: '情熱的なアプローチが実を結ぶとき。迷わず一歩踏み出すことで、停滞していた関係が一気に進展したり、恋のチャンスを掴めます。'
+        },
+        reversed: {
+          keywords: ['暴走', '方向性の迷い', '焦り'],
+          general: '勢いだけで進んで空回りしたり、逆に進む方向が見えなくなっている状態です。一度スピードを落として目的地を再確認すれば、再び力強く走り出せます。',
+          work: '焦りからくるミスや、周囲を置き去りにしてしまう強引さに注意。今はブレーキを踏み、進路とペースを整えることが結果的に近道です。',
+          money: '勢い任せの大きな買い物や、根拠の薄い勝負は控えたい時期。感情が高ぶっているときほど財布の紐をしっかり握りましょう。',
+          health: 'オーバーワークによる疲労や、急な不調に気をつけて。頑張り続けるのを一度止め、意識的にクールダウンする時間が必要です。',
+          love: '自分のペースを押しつけすぎたり、焦って結論を急ぎやすいとき。相手の歩幅に合わせる余裕を持つことで、関係が穏やかに整います。'
+        }
+      },
+      {
+        id: 8, roman: 'VIII', jp: '力', en: 'STRENGTH', symbol: '🦁',
+        upright: {
+          keywords: ['内なる強さ', '優しさ', '忍耐'],
+          general: '強引さではなく、穏やかな愛と揺るぎない忍耐力によって困難を克服できるときです。自分の弱さも受け入れることで、本当の意味でのしなやかな強さが発揮されます。',
+          work: '粘り強い対応と落ち着いた包容力が周囲の信頼を集めます。難しい課題や交渉も、丁寧な対話を重ねることで着実に良い方向へ導けます。',
+          money: '感情に流されず堅実に管理できるとき。コツコツと積み上げてきた努力が、やがて大きな安心と安定した基盤になって返ってきます。',
+          health: '心身の回復力が穏やかに高まっています。無理な負荷をかけるよりも、ストレッチや温かい食事など優しいセルフケアが効果的です。',
+          love: '深い包容力と誠実さが相手を安心させます。焦らず相手を信じて見守ることで、揺るぎない深い愛情と信頼関係が育まれます。'
+        },
+        reversed: {
+          keywords: ['自信喪失', '感情の揺れ', '我慢の限界'],
+          general: '無理をして頑張りすぎた結果、心のエネルギーが低下しているサインです。自分を責めるのをやめ、十分な休息をとることで、本来の落ち着きと勇気が戻ってきます。',
+          work: 'プレッシャーに弱気になったり、小さなことでイライラしやすいとき。一人で抱え込まず、周囲に協力を求めることで心が軽くなります。',
+          money: 'ストレスからくる衝動買いや、将来への過度な不安に揺れやすい時期。まずは心を落ち着け、小さな節約から自信を取り戻しましょう。',
+          health: '気疲れや慢性的な疲労がサインを出しています。今は「頑張らない勇気」を持ち、質の良い睡眠と栄養で心身をいたわってください。',
+          love: '相手に合わせて我慢しすぎたり、不安から感情的になりやすいとき。自分の弱さや本音を優しく言葉にすることで、関係が癒やされます。'
+        }
+      },
+      {
+        id: 9, roman: 'IX', jp: '隠者', en: 'THE HERMIT', symbol: '✴',
+        upright: {
+          keywords: ['内省', '真理の探求', '静かな知恵'],
+          general: '外の喧騒から少し離れ、自分自身の内側と深く向き合う大切な時期です。焦って答えを外に求めず、静かに思索を深めることで、これからの道を照らす確かな光が見つかります。',
+          work: '一人で集中して取り組む作業や、専門性を深める学びに最適なとき。長期的なキャリアの方向性をじっくり見直すことで確かな軸ができます。',
+          money: '派手な動きよりも堅実な守りが吉。本当に価値のあるものを見極める目が冴えているため、無駄を削ぎ落として質を高められます。',
+          health: '静かな休息が何よりの薬になります。早寝早起きや散歩など、自分のペースで心身を落ち着かせる習慣が深い回復をもたらします。',
+          love: '表面的な華やかさよりも、心の奥で理解し合える関係を求める時期。焦って答えを出さず、自分の本当の願いを静かに確かめましょう。'
+        },
+        reversed: {
+          keywords: ['孤立', '考えすぎ', '閉じこもり'],
+          general: '一人で抱え込みすぎて視野が狭くなっているかもしれません。時には信頼できる人に胸の内を話したり、外の世界の風を入れることで、思いがけないヒントが得られます。',
+          work: '周囲との連携を忘れ、独りよがりな進め方になりやすいとき。こまめな報連相や雑談が、行き詰まりを打破するきっかけになります。',
+          money: 'ケチになりすぎて必要な投資まで渋ったり、逆に孤立感からネットショッピングに頼りがち。バランスの良い使い方を意識しましょう。',
+          health: '閉じこもりがちになることで気分が沈みやすい時期。太陽の光を浴びて少し外を歩くだけでも、心と体の巡りが大きく変わります。',
+          love: '過去の経験から心を閉ざしたり、相手を遠ざけてしまいやすいとき。少しだけ心を開いて素直な笑顔を見せると、温かい変化が訪れます。'
+        }
+      },
+      {
+        id: 10, roman: 'X', jp: '運命の輪', en: 'WHEEL OF FORTUNE', symbol: '☸',
+        upright: {
+          keywords: ['転機', '好転', 'チャンス'],
+          general: '運気の歯車が大きく良い方向へ動き出しています。偶然の出会いやタイミングの一致など、追い風が吹く時期です。変化を恐れず、巡ってきたチャンスを軽やかに掴みましょう。',
+          work: '予想外の抜擢や良いタイミングでの案件など、流れが一気に好転します。変化に柔軟に乗ることで、キャリアの新しい扉が開きます。',
+          money: '臨時収入やお得なご縁など、思わぬ幸運に恵まれやすい時期。巡ってきた好機を逃さず活かすことで、金運の波がさらに大きくなります。',
+          health: '不調だった人は回復へ向かう明るい兆し。季節や環境の変化に合わせて生活リズムを微調整すると、好調をキープできます。',
+          love: '運命的な出会いや、関係が急展開する嬉しいタイミング。偶然の再会やちょっとしたきっかけを大切にすると、素敵な恋が動き出します。'
+        },
+        reversed: {
+          keywords: ['タイミングのズレ', '一時的な停滞', '抵抗'],
+          general: '今は流れに逆らって無理に動かすよりも、嵐が過ぎるのを待つのが得策です。うまくいかないことも「次の好転への準備期間」と捉え、柔軟に構えておきましょう。',
+          work: '予定の変更や遅延など、思い通りに進みにくい場面があるかも。焦って強行せず、足元の準備を整えながら次の好機を待つのが賢明です。',
+          money: '予定外の出費やタイミングの悪さを感じやすい時期。大きな買い物や投資は控え、今は手元の資金を守ることに徹すると安心です。',
+          health: '気温差や環境の変化に体調が左右されやすいとき。無理なスケジュールを避け、こまめな休息でコンディションを整えましょう。',
+          love: '連絡のタイミングが合わないなど、ちょっとしたすれ違いが起きやすい時期。深追いせず穏やかに待つことで、自然と流れが戻ります。'
+        }
+      },
+      {
+        id: 11, roman: 'XI', jp: '正義', en: 'JUSTICE', symbol: '⚖',
+        upright: {
+          keywords: ['公平', 'バランス', '誠実な判断'],
+          general: '感情に偏らず、客観的で公正な判断が求められる場面です。これまでの誠実な努力が正当に評価されるときでもあります。正直さとバランス感覚を大切にすれば道は開けます。',
+          work: 'これまでの実績が公平に評価され、納得のいく結果を得られます。契約や重要な判断も、事実を冷静に精査することで最良の選択ができます。',
+          money: '収支のバランスが整い、誠実な働きに見合った対価を受け取れる時期。家計簿や契約内容の見直しを行うと、さらに健全な状態になります。',
+          health: '仕事と休息、食事と運動など、生活のバランスを整えることで体調が安定します。健康診断など客観的なチェックを受けるのも吉です。',
+          love: 'お互いを対等に尊重し合える誠実な関係が築けます。感情的にならず冷静に話し合うことで、二人の未来に向けた確かな約束が交わせます。'
+        },
+        reversed: {
+          keywords: ['偏り', '決断の遅れ', '不公平感'],
+          general: '物事を一方的な視点だけで見てしまったり、白黒つけられずにモヤモヤしている状態です。事実を冷静に整理し、自分にも相手にも誠実なバランスを取り戻しましょう。',
+          work: '評価への不満や、業務負担の偏りを感じやすいとき。感情的に反発するより、具体的な事実をもとに冷静に相談すると改善に向かいます。',
+          money: '収入と支出のバランスが崩れやすいサイン。曖昧にしていた固定費や小さな出費を見直すことで、無駄な流出を止められます。',
+          health: '生活習慣の偏り（寝不足や栄養の偏りなど）が体調に出やすい時期。極端な生活を見直し、基本のバランスを取り戻しましょう。',
+          love: 'どちらかが我慢しすぎているなど、関係の不均衡を感じやすいとき。遠慮せず対等な立場で気持ちを伝え合うことが、健やかな愛の鍵です。'
+        }
+      },
+      {
+        id: 12, roman: 'XII', jp: '吊るされた男', en: 'THE HANGED MAN', symbol: '☥',
+        upright: {
+          keywords: ['視点の転換', '忍耐', '深い気づき'],
+          general: '今は無理に動かず、あえて立ち止まることで新しい景色が見えてくるときです。逆転の発想や執着の手放しが、これまでの行き詰まりを鮮やかに解き放つ鍵となります。',
+          work: '一時的に動きが止まったように見えても、裏では大切な学びが育っています。普段とは違う角度から課題を見ることで、画期的な解決策が浮かびます。',
+          money: 'すぐの見返りを求めず、長期的な視点で待つことが吉。不要なものを手放すことで、結果的にお金の巡りがスッキリと整っていきます。',
+          health: '体を休め、内面を見つめ直すのに最適な時期。無理に動くよりも、ゆっくりと心身のデトックスを行うことで深い回復が得られます。',
+          love: '相手をコントロールしようとする気持ちを手放したとき、関係が穏やかに好転します。相手の立場に立って考えてみると新しい発見があります。'
+        },
+        reversed: {
+          keywords: ['徒労感', '執着', '停滞からの脱出'],
+          general: '報われない我慢を続けていたり、変えられない過去にこだわっているサインです。もう十分頑張った自分を認め、そろそろ身軽になって次へ進むタイミングです。',
+          work: '成果の出ないやり方に固執して疲弊しやすいとき。思い切って方法を変えたり、別の選択肢に目を向けることで停滞から抜け出せます。',
+          money: '元を取ろうとして損を広げたり、惰性で続けている出費があるかも。損切りや見直しを潔く行うことで、金運が軽やかに動き出します。',
+          health: '我慢を重ねてきた疲れが表面化しやすい時期。自分を後回しにするのをやめ、最優先でリラックスとケアの時間を取りましょう。',
+          love: '報われない思いや過去の執着から解放されるタイミング。自分を大切にする選択をすることで、より健やかで幸せな愛へと向かえます。'
+        }
+      },
+      {
+        id: 13, roman: 'XIII', jp: '死神', en: 'DEATH', symbol: '☽',
+        upright: {
+          keywords: ['終わりと始まり', '再生', '変容'],
+          general: '一つの章が静かに終わりを迎え、まったく新しいステージが始まろうとしています。古くなった習慣や関係を手放すことで、清々しい再生と大きな成長がもたらされます。',
+          work: '役割の終了や環境の変化、やり方の刷新など大きな転換期です。過去のやり方にこだわらず新しい流れを受け入れることで、大きく飛躍できます。',
+          money: 'これまでの収支パターンを一新する好機。不要な固定費や古い習慣を断ち切ることで、新しい豊かさが入ってくるスペースが生まれます。',
+          health: '悪い生活習慣を手放し、体質やリズムを根本から改善するのに最適なタイミング。新しい健やかな自分へと生まれ変われます。',
+          love: '曖昧な関係に区切りがつき、新しい恋や次のステージへ進むとき。過去を感謝とともに手放すことで、本当にふさわしいご縁が訪れます。'
+        },
+        reversed: {
+          keywords: ['変化への恐れ', '未練', '緩やかな移行'],
+          general: '変わるべきだと分かっていながら、慣れ親しんだ環境を手放せずにいるようです。変化はあなたを良い方向へ導くためのもの。小さな一歩から新しさを受け入れてみましょう。',
+          work: '古いやり方にしがみついて停滞しやすい時期。すべてを一気に変えようとせず、まずは小さな改善から取り入れていくとスムーズです。',
+          money: '使っていないサービスや不要なものを整理できずにいるサイン。少しずつでも断捨離を進めることで、金運の停滞が解けていきます。',
+          health: '回復に少し時間がかかっているとき。焦らず、体にとって負担の少ない小さな習慣からコツコツと整えていきましょう。',
+          love: '過去の恋への未練や、関係を変えることへの恐れがあるかもしれません。自分の気持ちを優しく認め、少しずつ前を向いていきましょう。'
+        }
+      },
+      {
+        id: 14, roman: 'XIV', jp: '節制', en: 'TEMPERANCE', symbol: '🏺',
+        upright: {
+          keywords: ['調和', '癒やし', '自然な融合'],
+          general: '異なる要素が美しく溶け合い、穏やかな調和が生まれる時期です。無理のないペースで物事を進めることで、心身のバランスが整い、長く続く健やかな成果へと繋がります。',
+          work: '周囲との協調性が発揮され、穏やかに業務が進みます。異なる意見やスキルをうまく組み合わせることで、質の高い成果を生み出せます。',
+          money: '収入と支出のバランスが非常に良好です。無理のない貯蓄と心地よい消費が両立でき、穏やかで安定した金運を保てます。',
+          health: '心身の調和が取れ、穏やかな癒やしと回復が進む時期。水分補給やバランスの良い食事など、自然なリズムを大切にするとさらに好調です。',
+          love: '居心地の良い穏やかな愛情が育まれます。無理に背伸びせず自然体で向き合うことで、長く続く深い安心感と信頼関係が築けます。'
+        },
+        reversed: {
+          keywords: ['極端さ', '焦り', '不調和'],
+          general: '頑張りすぎと休みすぎなど、心や生活のバランスが崩れやすいときです。極端な判断を避け、まずは睡眠や食事、深呼吸など日常のリズムを丁寧に整えてみてください。',
+          work: 'ペース配分を誤って急に疲れたり、周囲と温度差が生じやすい時期。一度深呼吸して、無理のないスケジュールへ調整しましょう。',
+          money: '極端な節約の反動で散財してしまうなど、波が大きくなりやすいとき。一定の予算ルールを決めておくと心が安定します。',
+          health: '生活リズムの乱れやストレスの蓄積に注意。激しい運動や極端な食事制限は避け、穏やかに整えるケアを心がけてください。',
+          love: '感情の起伏が激しくなったり、相手とのペースが噛み合いにくいとき。焦って答えを求めず、お互いの心地よい距離感を探りましょう。'
+        }
+      },
+      {
+        id: 15, roman: 'XV', jp: '悪魔', en: 'THE DEVIL', symbol: '⛧',
+        upright: {
+          keywords: ['執着', '誘惑', '強い魅力'],
+          general: '抗いがたい魅力や強いこだわりに心を奪われやすいときです。その鎖は実は自分で外せるもの。自分が何に縛られているのかに気づくことで、主導権を取り戻すことができます。',
+          work: '成果や評価への強い野心が原動力になる一方、オーバーワークや条件の悪い案件に縛られやすい面も。冷静に損得と自分の限界を見極めましょう。',
+          money: '物欲や甘い誘惑が強まりやすい時期です。衝動的な買い物やリスクの高い話には一呼吸置き、本当に必要かどうかを冷静に判断してください。',
+          health: '夜更かしや甘いもの・お酒など、つい止められない悪習慣に注意。小さなルールを決めて自分を優しくコントロールしましょう。',
+          love: '強く惹かれ合う情熱的な縁がある反面、依存や束縛になりやすい傾向も。相手を愛しつつも、自分の軸をしっかり保つことが大切です。'
+        },
+        reversed: {
+          keywords: ['解放', '目覚め', '悪習慣からの脱却'],
+          general: 'これまであなたを縛っていた執着や不健全なパターンから抜け出す好機です。真実に気づき、自分の意志で自由な選択ができる清々しいタイミングが訪れています。',
+          work: '無理な働き方や合わない環境から抜け出し、自分らしいスタイルを取り戻せるとき。不要なプレッシャーを手放して軽やかに進めます。',
+          money: '無駄遣いの習慣や見栄の出費から卒業できる良い流れ。健全なお金の使い方が身につき、気持ちも家計もスッキリ整っていきます。',
+          health: '不健康な習慣を断ち切り、心身が軽やかに回復していくサイン。デトックスや生活改善を始めるのに絶好のタイミングです。',
+          love: '依存的な関係や過去の執着から解放され、本来の自分を取り戻せます。健全で風通しの良い、心から安心できる愛へと向かっていきます。'
+        }
+      },
+      {
+        id: 16, roman: 'XVI', jp: '塔', en: 'THE TOWER', symbol: '⚡',
+        upright: {
+          keywords: ['刷新', '真実の露呈', '劇的な変化'],
+          general: '思い込みや脆い土台が一気に崩れ、本当の真実が明らかになる出来事が起こるかもしれません。一時的には驚いても、それはより強固で自由な未来を築くための必要な浄化です。',
+          work: '急な方針転換や予想外のトラブルが起きる可能性がありますが、結果的には古い問題が一掃される転機に。柔軟に立て直すことで道が開けます。',
+          money: '予期せぬ出費に備えておくと安心な時期。同時に、これまで見て見ぬふりをしていた家計の課題を根本から見直す良いきっかけになります。',
+          health: '無理を重ねてきた疲れが一気に出やすいサイン。体の発する警告を無視せず、早めに休養やケアを取ることで大きな不調を防げます。',
+          love: '隠れていた本音や誤解が一気に表面化しやすいとき。雨降って地固まるように、真実と向き合うことで本当に誠実な関係へと刷新されます。'
+        },
+        reversed: {
+          keywords: ['変化の先送り', '危機回避', '内面の改革'],
+          general: '大きな崩壊は免れても、内面では変化の必要性を感じているはずです。問題が深刻化する前に、自分の手で不要なものを見直し、少しずつ軌道修正していきましょう。',
+          work: '小さな違和感やほころびを早めに修正することで、大きなトラブルを未然に防げます。予防的な見直しと丁寧な確認が吉です。',
+          money: 'ギリギリのところで大きな損失を回避できそう。このタイミングで家計の仕組みを堅実に整えておくと、今後の安心に繋がります。',
+          health: '大きな不調には至らなくても、ストレスがじわじわ溜まっているサイン。我慢を続ける前に、生活習慣を小さく見直してみてください。',
+          love: '言いたいことを飲み込んで表面上だけ保っている状態かも。爆発する前に、穏やかなトーンで本音を少しずつ共有すると関係が守られます。'
+        }
+      },
+      {
+        id: 17, roman: 'XVII', jp: '星', en: 'THE STAR', symbol: '★',
+        upright: {
+          keywords: ['希望', '癒やし', 'インスピレーション'],
+          general: '暗闇の先に澄み切った希望の光が輝いています。心が穏やかに癒やされ、未来への明るいビジョンが湧いてくる時期です。あなたの純粋な願いを信じ、理想に向かって歩みましょう。',
+          work: '豊かなインスピレーションと将来性のある企画に恵まれます。自分の理想や本当にやりたいことを大切にするほど、周囲からの応援も集まります。',
+          money: '将来に向けた明るい見通しが立つ時期。焦らずコツコツと理想のライフスタイルに向けて準備を進めることで、自然と豊かさが巡ってきます。',
+          health: '心身が深く癒やされ、健やかな輝きを取り戻せるとき。澄んだ空気を吸う散歩や、夜空を眺めるような穏やかな時間が運気を高めます。',
+          love: '純粋で美しい愛情に恵まれるとき。理想の出会いや、心が透き通るような優しい関係が育まれます。素直な願いを信じて大丈夫です。'
+        },
+        reversed: {
+          keywords: ['自信の低下', '高望み', '心の疲れ'],
+          general: '理想と現実のギャップに少し疲れてしまっているかもしれません。遠くの完璧さを追うよりも、今ここにある小さな希望や、これまでの自分の歩みを優しく認めてあげてください。',
+          work: '目標が高すぎて気後れしたり、モチベーションが下がりやすいとき。ハードルを少し下げて、今日できる小さな一歩から手応えを取り戻しましょう。',
+          money: '理想の出費と現実の収入のギャップにモヤモヤしやすい時期。身の丈に合った心地よい楽しみ方を見つけると、心も家計も満たされます。',
+          health: '心の疲れがやる気の低下に繋がっているサイン。自分を責めず、温かい飲み物や十分な睡眠で、まずは心を優しく回復させましょう。',
+          love: '相手や自分に完璧を求めすぎて寂しさを感じやすいとき。ありのままの良さに目を向けることで、本来の温かさと希望が戻ってきます。'
+        }
+      },
+      {
+        id: 18, roman: 'XVIII', jp: '月', en: 'THE MOON', symbol: '☽',
+        upright: {
+          keywords: ['曖昧さ', '潜在意識', '繊細な感受性'],
+          general: '先が見えにくく、不安や迷いが生じやすい時期です。しかし、それは感受性が高まっている証でもあります。焦って結論を出さず、霧が晴れるのを待ちながら直感を大切にしましょう。',
+          work: '情報の不足や先行き不透明な状況に戸惑いやすいとき。今は大きな決断を急がず、確認を丁寧に行いながら、創造的な発想を温める時期です。',
+          money: '契約内容や金額の詳細が曖昧な話には注意が必要です。よく分からない投資や大きな買い物は見送り、透明性の高い管理を心がけましょう。',
+          health: '感受性が高まり、疲れや気分の波を感じやすい時期。暗いニュースから離れ、落ち着いた音楽や照明で心を安心させてあげてください。',
+          love: '相手の気持ちが読めず不安になりやすいとき。想像で悪い方に考えすぎず、時間が真実を明らかにしてくれるのを穏やかに待ちましょう。'
+        },
+        reversed: {
+          keywords: ['霧が晴れる', '不安の解消', '現実視'],
+          general: 'これまでモヤモヤしていた疑問や誤解が少しずつ解け、物事の輪郭がはっきりしてきます。根拠のない不安から解放され、落ち着いた視点を取り戻せるでしょう。',
+          work: '曖昧だった要件や課題がクリアになり、安心して次のステップへ進めます。隠れていた問題点も明るみに出ることで、確実に解決へ向かいます。',
+          money: '見通しの悪さが解消され、現実的な収支計画が立てやすくなります。不安から解放され、堅実に前へ進める流れです。',
+          health: '原因の分からなかった不調や気分の沈みが少しずつ晴れていく兆し。生活のリズムを整えることで、クリアな元気さが戻ってきます。',
+          love: '誤解やすれ違いが解け、相手の本心が見えてきます。漠然とした不安が消え、地に足のついた安心できる関係へと落ち着いていくでしょう。'
+        }
+      },
+      {
+        id: 19, roman: 'XIX', jp: '太陽', en: 'THE SUN', symbol: '☀',
+        upright: {
+          keywords: ['成功', '喜び', '祝福'],
+          general: '雲ひとつない青空のように、明るく喜ばしいエネルギーに満ちています。あなたの魅力や努力が素直に実を結び、心からの笑顔と成功を分かち合える素晴らしい時期です。',
+          work: '努力が華々しく報われ、大きな成果と高い評価を手にできます。あなたの明るさと自信が周囲を照らし、プロジェクトも大成功へ向かいます。',
+          money: '非常に明るい金運に恵まれます。昇給やボーナス、嬉しい臨時収入など、豊かさを実感できる出来事が期待できる好調期です。',
+          health: '生命力にあふれ、心身ともに絶好調。太陽の光を浴びてアクティブに過ごすほど、さらにポジティブなエネルギーが湧いてきます。',
+          love: '隠し事のない真っ直ぐな愛が実を結びます。笑顔あふれる幸せな時間を過ごせ、告白やプロポーズなど明るい進展にも最高の追い風です。'
+        },
+        reversed: {
+          keywords: ['一時的な曇り', '疲れ', '小さな成功'],
+          general: '本来は良い運気の中にありますが、疲れや過度な期待から素直に喜べなくなっているかもしれません。小さな幸せに目を向け、肩の力を抜くことで再び輝きが増します。',
+          work: '成果は出ているのに完璧を求めすぎて満足できない状態かも。まずは達成できたことをしっかり喜び、少し休んでエネルギーを充電しましょう。',
+          money: '大きな問題はないものの、見栄のための出費や少しの油断に注意。感謝の気持ちを持ってお金を使うと、再び明るい循環が戻ります。',
+          health: '元気そうに見えて実は少し疲れが溜まっているサイン。無理に明るく振る舞わず、しっかり休養をとることで本来の活力が蘇ります。',
+          love: 'すれ違いがあっても深刻なものではありません。素直な「ありがとう」や笑顔を心がけるだけで、雲が晴れるように温かさが戻ります。'
+        }
+      },
+      {
+        id: 20, roman: 'XX', jp: '審判', en: 'JUDGEMENT', symbol: '📯',
+        upright: {
+          keywords: ['覚醒', '復活', '新しい呼び声'],
+          general: '過去の経験がすべて繋がり、魂が目覚めるような重要な転機です。再挑戦や復縁、長年の努力が報われるなど、新しいステージへ羽ばたくための確かな呼び声が届いています。',
+          work: 'これまでの経験が評価され、念願のチャンスや再挑戦の機会が訪れます。過去の失敗も糧に変えて、ワンランク上のステージへ進める時期です。',
+          money: '過去の努力や投資が実を結んだり、止まっていた話が良い形で復活する兆し。価値観がアップデートされ、より豊かな選択ができます。',
+          health: '体調が劇的に上向いたり、心身がスッキリ目覚めるような回復期。新しい健康習慣を始めることで、本来の活力が大きく蘇ります。',
+          love: '関係の再燃や復縁、あるいは二人の絆が新しい段階へ進む嬉しい転機。素直な気持ちで向き合うことで、運命的な進展が訪れます。'
+        },
+        reversed: {
+          keywords: ['自己批判', 'ためらい', '決断の遅れ'],
+          general: '過去の失敗をいつまでも責め続けていたり、チャンスを前にして一歩をためらっているサインです。自分を許し、過去から得た学びだけを携えて前を向きましょう。',
+          work: '自信のなさからせっかくの好機を見送りやすいとき。過去のミスを引きずらず、「今できること」に意識を切り替えると道が開けます。',
+          money: '過去の損得にこだわって新しい判断が鈍りがち。気持ちを切り替えて今の状況に合った計画を立て直すことで、運気が再び動き出します。',
+          health: '「もっと頑張れたはず」という自己批判が心の疲れに繋がっています。これまでの自分を労い、優しく許すことが一番の癒やしになります。',
+          love: '過去の傷や後悔がブレーキになっているかもしれません。過去は過去としてそっと手放すことで、今の目の前の幸せを受け取れるようになります。'
+        }
+      },
+      {
+        id: 21, roman: 'XXI', jp: '世界', en: 'THE WORLD', symbol: '✦',
+        upright: {
+          keywords: ['完成', '達成', '完璧な調和'],
+          general: '長い旅路が美しい完成を迎え、深い充足感と達成感に包まれるときです。すべてが完璧な調和の中にあります。この成功を心から祝福し、さらに広い次の世界へと羽ばたきましょう。',
+          work: '目標の完全な達成や、プロジェクトの大成功を収める最高の時期です。これまでの集大成として高く評価され、さらに広い活躍の場が開けます。',
+          money: '目標としていた資産や安定した豊かさを手にできる充実期。巡りの良さと満足感に包まれ、次のステージへの投資も順調に進みます。',
+          health: '心と体、環境すべてが理想的なバランスで整っています。充実したエネルギーに満ちており、健やかで満たされた毎日を過ごせるでしょう。',
+          love: '心から満たされる理想的な愛の成就。結婚や深い絆の確立など、二人の関係が美しい完成形を迎え、穏やかな幸福感に包まれます。'
+        },
+        reversed: {
+          keywords: ['あと一歩', '仕上げの時期', '未完成'],
+          general: 'ゴールはすぐ目の前にありますが、最後の詰めが少し残っている状態です。焦って中途半端に終わらせず、丁寧に仕上げを行うことで、本当の意味での満足感を得られます。',
+          work: '9割方うまくいっているものの、最後の確認や微調整が必要なサイン。気を抜かず丁寧にやり切ることで、完璧な完成へと辿り着けます。',
+          money: '目標まであと少しという段階です。焦って近道を探さず、これまでの堅実なペースを最後まで貫くことで確実にゴールへ届きます。',
+          health: '回復までもう一歩のところ。良くなってきたからと無理をせず、最後まで丁寧に養生することで、すっきり完全な調子を取り戻せます。',
+          love: 'お互いの気持ちは通じ合っているのに、最後の一言や決断が足りていないかも。あと一歩の勇気と丁寧な対話が、幸せな完成へと導きます。'
+        }
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 4. アプリケーション初期化・ロジック（DOMContentLoadedで確実に起動）
+     * =========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', function () {
+      const state = {
+        spread: 'one',             // 'one' | 'three'
+        selectedThemes: new Set(), // 追加選択テーマ: 'work' | 'money' | 'health' | 'love'
+        isShuffling: false,
+        drawnCards: [],            // [{ card, isReversed, isFlipped, positionLabel }]
+        hasScrolledToResults: false
+      };
+
+      const els = {
+        spreadBtns: document.querySelectorAll('.spread-btn'),
+        themeCheckboxes: document.querySelectorAll('.theme-checkbox'),
+        drawBtn: document.getElementById('draw-btn'),
+        stageSection: document.getElementById('stage-section'),
+        stageTitle: document.getElementById('stage-title'),
+        stageActions: document.getElementById('stage-actions'),
+        flipAllBtn: document.getElementById('flip-all-btn'),
+        shuffleAnimation: document.getElementById('shuffle-animation'),
+        cardsContainer: document.getElementById('cards-container'),
+        resultsSection: document.getElementById('results-section'),
+        resultsContainer: document.getElementById('results-container')
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // 裏面フォールバック（正方形・幾何学模様）
+      function renderFallbackBackDesign() {
+        return `
+          <div class="fallback-back">
+            <div class="fallback-back-frame">
+              <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: rgba(212, 175, 55, 0.78);">
+                <rect x="12" y="12" width="176" height="176" rx="8" stroke="currentColor" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="3 3" />
+                <circle cx="100" cy="100" r="58" stroke="currentColor" stroke-opacity="0.55" stroke-width="1" />
+                <circle cx="100" cy="100" r="44" stroke="currentColor" stroke-opacity="0.3" stroke-width="0.8" />
+                <polygon points="100,32 168,100 100,168 32,100" stroke="currentColor" stroke-opacity="0.6" stroke-width="1" fill="none" />
+                <polygon points="100,50 150,100 100,150 50,100" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8" fill="none" />
+                <line x1="100" y1="22" x2="100" y2="178" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.8" />
+                <line x1="22" y1="100" x2="178" y2="100" stroke="currentColor" stroke-opacity="0.25" stroke-width="0.8" />
+                <path d="M100 78 L105 95 L122 100 L105 105 L100 122 L95 105 L78 100 L95 95 Z" fill="currentColor" fill-opacity="0.85" />
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      // 表面フォールバック（正方形・ローマ数字・シンボル・カード名）
+      function renderFallbackFrontDesign(card) {
+        return `
+          <div class="fallback-front">
+            <div class="fallback-front-frame">
+              <svg class="fallback-bg-svg" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1" />
+                <circle cx="100" cy="100" r="56" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" />
+                <polygon points="100,24 176,100 100,176 24,100" stroke="currentColor" stroke-width="0.8" />
+              </svg>
+              <span class="fallback-roman">${escapeHtml(card.roman)}</span>
+              <div class="fallback-center">
+                <div class="fallback-symbol"><span>${escapeHtml(card.symbol)}</span></div>
+                <p class="fallback-jp">${escapeHtml(card.jp)}</p>
+              </div>
+              <span class="fallback-en">${escapeHtml(card.en)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // 画像＋onerror自動フォールバック
+      function renderImageWithFallback(src, alt, fallbackHtml) {
+        return `
+          <div class="card-img-wrap">
+            <img
+              src="${escapeHtml(src)}"
+              alt="${escapeHtml(alt)}"
+              class="card-img"
+              onerror="this.style.display='none'; if(this.nextElementSibling){ this.nextElementSibling.classList.remove('hidden'); }"
+            />
+            <div class="hidden" style="width:100%; height:100%;">
+              ${fallbackHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // スプレッド選択
+      els.spreadBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.spread = btn.dataset.spread;
+          els.spreadBtns.forEach(function (b) {
+            b.classList.toggle('is-active', b.dataset.spread === state.spread);
+          });
+        });
+      });
+
+      // 追加テーマ選択＆リアルタイム結果更新
+      els.themeCheckboxes.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
+          if (checkbox.checked) {
+            state.selectedThemes.add(checkbox.value);
+          } else {
+            state.selectedThemes.delete(checkbox.value);
+          }
+          if (state.drawnCards.some(function (c) { return c.isFlipped; })) {
+            renderResults();
+          }
+        });
+      });
+
+      function shuffleArray(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      // シャッフルして占う
+      els.drawBtn.addEventListener('click', function () {
+        if (state.isShuffling) return;
+        state.isShuffling = true;
+        state.hasScrolledToResults = false;
+
+        els.stageSection.classList.remove('hidden');
+        els.shuffleAnimation.classList.remove('hidden');
+        els.cardsContainer.classList.add('hidden');
+        els.stageActions.classList.add('hidden');
+        els.resultsSection.classList.add('hidden');
+        els.resultsContainer.innerHTML = '';
+        els.stageTitle.textContent = 'シャッフル中…';
+
+        els.stageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        const count = state.spread === 'one' ? 1 : 3;
+        const positions = state.spread === 'one' ? ['メッセージ'] : ['過去', '現在', '未来'];
+        const shuffled = shuffleArray(MAJOR_ARCANA).slice(0, count);
+
+        state.drawnCards = shuffled.map(function (card, idx) {
+          return {
+            card: card,
+            isReversed: Math.random() < 0.5,
+            isFlipped: false,
+            positionLabel: positions[idx]
+          };
+        });
+
+        setTimeout(function () {
+          state.isShuffling = false;
+          els.shuffleAnimation.classList.add('hidden');
+          els.cardsContainer.classList.remove('hidden');
+          els.stageActions.classList.remove('hidden');
+          els.stageTitle.textContent = 'カードをクリックしてめくってください';
+          renderDrawnCards();
+        }, 950);
+      });
+
+      function renderDrawnCards() {
+        els.cardsContainer.innerHTML = '';
+        const isThree = state.spread === 'three';
+        els.cardsContainer.className = isThree ? 'cards-stage-three' : 'cards-stage-one';
+
+        state.drawnCards.forEach(function (item, index) {
+          const slot = document.createElement('div');
+          slot.className = 'card-slot';
+          slot.style.animationDelay = (index * 80) + 'ms';
+
+          const label = document.createElement('div');
+          label.className = 'position-pill';
+          label.textContent = item.positionLabel;
+
+          const scene = document.createElement('div');
+          scene.className = 'card-scene' + (item.isFlipped ? ' is-flipped-scene' : '');
+          scene.dataset.index = String(index);
+
+          const backHtml = renderImageWithFallback(
+            getBackImagePath(),
+            'タロットカード裏面',
+            renderFallbackBackDesign()
+          );
+          const frontHtml = renderImageWithFallback(
+            getCardImagePath(item.card.id),
+            item.card.jp + ' (' + item.card.en + ')',
+            renderFallbackFrontDesign(item.card)
+          );
+
+          scene.innerHTML = `
+            <div class="card-inner ${item.isFlipped ? 'is-flipped' : ''}" role="button" tabindex="0" aria-label="${escapeHtml(item.positionLabel)}のカードをめくる">
+              <div class="card-face card-face-back">${backHtml}</div>
+              <div class="card-face card-face-front">
+                <div class="card-rotator ${item.isReversed ? 'is-reversed' : ''}">${frontHtml}</div>
+              </div>
+            </div>
+          `;
+
+          const caption = document.createElement('div');
+          caption.className = 'card-caption' + (item.isFlipped ? ' is-visible' : '');
+          caption.innerHTML = `
+            <p class="card-caption-name">${escapeHtml(item.card.roman)}. ${escapeHtml(item.card.jp)}</p>
+            <span class="orientation-badge ${item.isReversed ? 'reversed' : 'upright'}">
+              ${item.isReversed ? '逆位置' : '正位置'}
+            </span>
+          `;
+
+          function handleFlip() {
+            if (item.isFlipped) return;
+            flipCardAt(index);
+          }
+
+          scene.addEventListener('click', handleFlip);
+          scene.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleFlip();
+            }
+          });
+
+          slot.appendChild(label);
+          slot.appendChild(scene);
+          slot.appendChild(caption);
+          els.cardsContainer.appendChild(slot);
+        });
+
+        updateFlipAllButtonState();
+      }
+
+      // クリックした瞬間に状態更新・キャプション表示・鑑定結果描画を実行
+      function flipCardAt(index) {
+        const item = state.drawnCards[index];
+        if (!item || item.isFlipped) return;
+        item.isFlipped = true;
+
+        const scene = els.cardsContainer.querySelector('.card-scene[data-index="' + index + '"]');
+        if (scene) {
+          scene.classList.add('is-flipped-scene');
+          const inner = scene.querySelector('.card-inner');
+          if (inner) inner.classList.add('is-flipped');
+          const caption = scene.nextElementSibling;
+          if (caption) caption.classList.add('is-visible');
+        }
+
+        updateFlipAllButtonState();
+        renderResults();
+
+        if (!state.hasScrolledToResults) {
+          state.hasScrolledToResults = true;
+          setTimeout(function () {
+            els.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 260);
+        }
+      }
+
+      els.flipAllBtn.addEventListener('click', function () {
+        state.drawnCards.forEach(function (item, idx) {
+          if (!item.isFlipped) {
+            setTimeout(function () { flipCardAt(idx); }, idx * 140);
+          }
+        });
+      });
+
+      function updateFlipAllButtonState() {
+        const allFlipped = state.drawnCards.length > 0 && state.drawnCards.every(function (c) { return c.isFlipped; });
+        els.flipAllBtn.disabled = allFlipped;
+        if (allFlipped) {
+          els.stageTitle.textContent = 'すべてのカードが開かれました';
+        }
+      }
+
+      function getActiveThemes() {
+        const orderedExtra = ['work', 'money', 'health', 'love'].filter(function (t) {
+          return state.selectedThemes.has(t);
+        });
+        return ['general'].concat(orderedExtra);
+      }
+
+      function renderResults() {
+        const flippedItems = state.drawnCards.filter(function (item) { return item.isFlipped; });
+        if (flippedItems.length === 0) {
+          els.resultsSection.classList.add('hidden');
+          return;
+        }
+
+        els.resultsSection.classList.remove('hidden');
+        els.resultsContainer.innerHTML = '';
+        const activeThemes = getActiveThemes();
+
+        flippedItems.forEach(function (item) {
+          const card = item.card;
+          const isReversed = item.isReversed;
+          const reading = isReversed ? card.reversed : card.upright;
+
+          const thumbHtml = renderImageWithFallback(
+            getCardImagePath(card.id),
+            card.jp + ' (' + card.en + ')',
+            renderFallbackFrontDesign(card)
+          );
+
+          const themeBlocksHtml = activeThemes.map(function (themeKey) {
+            const meta = THEME_META[themeKey];
+            const text = reading[themeKey];
+            return `
+              <div class="theme-block">
+                <span class="theme-badge ${themeKey}">
+                  ${meta.icon}
+                  <span>${meta.label}</span>
+                </span>
+                <p class="theme-text">${escapeHtml(text)}</p>
+              </div>
+            `;
+          }).join('');
+
+          const article = document.createElement('article');
+          article.className = 'result-card';
+          article.innerHTML = `
+            <div class="result-thumb">
+              <div class="card-rotator ${isReversed ? 'is-reversed' : ''}">${thumbHtml}</div>
+            </div>
+            <div class="result-body">
+              <div class="result-meta-row">
+                <span class="result-pos-badge">${escapeHtml(item.positionLabel)}</span>
+                <span class="result-orient-badge ${isReversed ? 'reversed' : 'upright'}">
+                  ${isReversed ? '逆位置（Reversed）' : '正位置（Upright）'}
+                </span>
+              </div>
+
+              <h3 class="result-card-title">
+                <span class="result-card-roman">${escapeHtml(card.roman)}.</span>
+                <span>${escapeHtml(card.jp)}</span>
+                <span class="result-card-en">${escapeHtml(card.en)}</span>
+              </h3>
+
+              <div class="keyword-list">
+                ${reading.keywords.map(function (kw) {
+                  return '<span class="keyword-chip"># ' + escapeHtml(kw) + '</span>';
+                }).join('')}
+              </div>
+
+              <div class="theme-blocks">${themeBlocksHtml}</div>
+            </div>
+          `;
+
+          els.resultsContainer.appendChild(article);
+        });
+
+        // スリーカードで3枚すべてめくられたら総合リーディングを追加
+        if (state.spread === 'three' && flippedItems.length === 3) {
+          const past = state.drawnCards[0];
+          const present = state.drawnCards[1];
+          const future = state.drawnCards[2];
+          const pastReading = past.isReversed ? past.card.reversed : past.card.upright;
+          const presentReading = present.isReversed ? present.card.reversed : present.card.upright;
+          const futureReading = future.isReversed ? future.card.reversed : future.card.upright;
+
+          const summaryEl = document.createElement('article');
+          summaryEl.className = 'summary-card';
+          summaryEl.innerHTML = `
+            <h3 class="summary-title"><span>✦</span><span>3枚のカードからの総合リーディング</span></h3>
+            <p class="summary-text">
+              過去は「<span class="summary-highlight">${escapeHtml(past.card.jp)}（${past.isReversed ? '逆位置' : '正位置'}）</span>」が示す「${escapeHtml(pastReading.keywords[0])}」の歩みがあり、現在は「<span class="summary-highlight">${escapeHtml(present.card.jp)}（${present.isReversed ? '逆位置' : '正位置'}）</span>」の「${escapeHtml(presentReading.keywords[0])}」という局面に立っています。
+              この流れの先には、「<span class="summary-highlight">${escapeHtml(future.card.jp)}（${future.isReversed ? '逆位置' : '正位置'}）</span>」が象徴する「${escapeHtml(futureReading.keywords[0])}」の未来が待っています。
+              今の状況を丁寧に受け止めながら、未来のキーワードを意識して一歩を踏み出すことで、より望ましい展開へと導かれるでしょう。
+            </p>
+          `;
+          els.resultsContainer.appendChild(summaryEl);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
